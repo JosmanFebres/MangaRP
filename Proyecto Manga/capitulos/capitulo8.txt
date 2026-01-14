@@ -1,10 +1,10 @@
 -Vista de Zahavi y Lizukh- 
 
-Zahavi: Hey, ¿porque sabes tanto sobre el mar? 
+Zahavi: Hey, ¿por qué sabes tanto sobre el mar? 
 
 Lizukh: ¿Como qué? 
 
-Zahavi: ¿Como es que sabias sobre esta isla y su gente? 
+Zahavi: ¿Como es que sabías sobre esta isla y su gente? 
 
 Lizukh: Escuché muchas cosas de este lugar, y hace un tiempo atrás, estuve por el mar viajando por muchos lugares y visitando muchas islas, los cuales fui anotando en mis mapas. Y estás fue una de las islas las cuales me encontré en mis viajes, pero no me digne a adentrarme demasiado. 
 
@@ -155,11 +155,11 @@ Kazuya: ¿¡QUÉ CARAJOS HACEN LOS MARINOS AQUÍ?!
 
 Sabi: ... Seguramente esta sea una base Marina. 
 
-Kazuya: Mierda, nos metimos a la boca del lobo 
+Kazuya: Mierda, nos metimos en la boca del lobo 
 
 Sabi: Tenemos que irnos de aquí rápido. Vámonos ahora 
 
-Kazuya: Espera espera un segundo, alguien está saliendo de la Pagoda 
+Kazuya: Espera, espera un segundo, alguien está saliendo de la Pagoda 
 
 Sabi: ¿Qué te pasa? , vámonos ahora, tenemos que avisarles a los demás. 
 
@@ -173,7 +173,7 @@ Sabi: --En su mente-- *¡¿SAW?!*
 
 Kazuya: Son los Fishman… ¿¿¿Que hacen con la marina???, ¿No se supone que deberían capturarlos? 
 
- Sabi: Tenemos que irnos de aquí ahora, si esta gente nos encuentra, somos hombre muerto. 
+Sabi: Tenemos que irnos de aquí ahora, si esta gente nos encuentra, somos hombre muerto. 
 
 Kazuya: Cálmate Sabi, esto no está bien escucha. 
 
@@ -185,11 +185,11 @@ Marino: ¿La mayoría?, nada de mayoría Saw, no quiero más de tus cuentos paga
 
 Saw: Verán, algunos pueblerinos no pagaron su debido alquiler en la isla, y no es mi culpa, mi deber es exterminar a los que no paguen todo el dinero que ustedes necesitan piden. 
 
-Kazuya:... 
+Kazuya:...
 
-Sabi:… 
+Sabi:…
 
-Marino, entonces tendrás que cubrir el pago con algo más, o si no, olvídate de tu protección en esta isla. 
+Marino: entonces tendrás que cubrir el pago con algo más, o si no, olvídate de tu protección en esta isla. 
 
 Kazuya: --En su mente-- *Malditos Marinos títeres del egoísmo*, VAMONOS DE AQUÍ AHORA. 
 
@@ -319,3 +319,4 @@ Javi: 😊.
 
 
 Después de largar tantas batallas y de superar tantos desafíos nuestros 5 protagonistas se dirigen hacia el Restaurante Baratie, el restaurante más famoso del primer mar y unos de los lugares más frecuentados por todos los tipos de persona, ¿Acaso será que, en el Baratie, les depara otro desafío a nuestros navegantes?, o al fin podrán recuperar fuerzas y tomarse un debido descanso. 
+
