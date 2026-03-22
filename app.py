@@ -1,13 +1,19 @@
 from flask import Flask, render_template, abort
 import os
-import re
+from datetime import datetime
 
 app = Flask(__name__)
 
-# Carpeta de capítulos para la parte escrita del manga
+# ─────────────────────────────────────────────
+# CONFIGURACIÓN DE CONTENIDO
+# ─────────────────────────────────────────────
+
+# Carpeta donde están los archivos .txt de los capítulos literarios
 CAPITULOS_DIR = "capitulos"
 
-# Definición de los arcos argumentales y sus capítulos
+# Definición de los arcos y sus capítulos.
+# Para agregar un nuevo capítulo: añade un dict con 'nombre_archivo' y 'nombre_mostrar'.
+# Para agregar un nuevo arco: crea una nueva clave con su 'titulo' y lista de 'capitulos'.
 arcos_literarios = {
     'tripulacion_pijama': {
         'titulo': 'Arco 1: Tripulación Pijama',
@@ -23,33 +29,56 @@ arcos_literarios = {
     'primer_mar': {
         'titulo': 'Arco 2: Primer Mar',
         'capitulos': [
-            {'nombre_archivo': 'capitulo7.txt', 'nombre_mostrar': 'Capítulo 7: ¿¡Nuevos Rostros?!'},
-            {'nombre_archivo': 'capitulo8.txt', 'nombre_mostrar': 'Capítulo 8: Arlong Park'},
-            # Aquí irán los demás capítulos del Arco 2 cuando los crees
+            {'nombre_archivo': 'capitulo7.txt',  'nombre_mostrar': 'Capítulo 7: ¿¡Nuevos Rostros?!'},
+            {'nombre_archivo': 'capitulo8.txt',  'nombre_mostrar': 'Capítulo 8: Arlong Park'},
+            {'nombre_archivo': 'capitulo9.txt',  'nombre_mostrar': 'Capítulo 9: Próximamente'},
         ]
     }
 }
 
-# Lista plana de todos los capítulos para una fácil navegación
-all_capitulos = [cap for arco in arcos_literarios.values() for cap in arco['capitulos']]
+# Registro de capítulos del manga ilustrado.
+# Clave: número de capítulo | Valor: cantidad de páginas (paneles)
+# Agrega aquí los nuevos capítulos cuando los suban.
+capitulos_manga = {
+    1: 14,
+    # 2: 20,  ← ejemplo para cuando tengas el capítulo 2
+}
 
-def obtener_siguiente_anterior(nombre_archivo_actual):
-    """Obtiene los nombres de los archivos del capítulo anterior y siguiente."""
+# ─────────────────────────────────────────────
+# UTILIDADES INTERNAS
+# ─────────────────────────────────────────────
+
+# Lista plana de todos los capítulos literarios para poder navegar entre ellos
+_todos_los_capitulos = [cap for arco in arcos_literarios.values() for cap in arco['capitulos']]
+
+def obtener_anterior_siguiente(nombre_archivo_actual):
+    """Dado el nombre de archivo de un capítulo, devuelve el anterior y el siguiente."""
     try:
-        index_actual = next(i for i, c in enumerate(all_capitulos) if c['nombre_archivo'] == nombre_archivo_actual)
-        capitulo_anterior = all_capitulos[index_actual - 1]['nombre_archivo'] if index_actual > 0 else None
-        capitulo_siguiente = all_capitulos[index_actual + 1]['nombre_archivo'] if index_actual < len(all_capitulos) - 1 else None
-        return capitulo_anterior, capitulo_siguiente
-    except (StopIteration, IndexError):
+        index = next(i for i, c in enumerate(_todos_los_capitulos) if c['nombre_archivo'] == nombre_archivo_actual)
+        anterior = _todos_los_capitulos[index - 1]['nombre_archivo'] if index > 0 else None
+        siguiente = _todos_los_capitulos[index + 1]['nombre_archivo'] if index < len(_todos_los_capitulos) - 1 else None
+        return anterior, siguiente
+    except StopIteration:
         return None, None
+
+# Inyectar el año actual en todas las plantillas automáticamente (para el footer)
+@app.context_processor
+def inyectar_año():
+    return {'año_actual': datetime.now().year}
+
+# ─────────────────────────────────────────────
+# RUTAS
+# ─────────────────────────────────────────────
 
 @app.route("/")
 def portada():
     return render_template("cover.html")
 
+
 @app.route("/literario")
 def literario():
     return render_template("literario.html", arcos=arcos_literarios)
+
 
 @app.route("/literario/arco/<nombre_arco>")
 def mostrar_arco(nombre_arco):
@@ -58,37 +87,37 @@ def mostrar_arco(nombre_arco):
         abort(404)
     return render_template("capitulos_por_arco.html", arco=arco, nombre_arco=nombre_arco)
 
+
 @app.route("/capitulo/<nombre>")
 def mostrar_capitulo(nombre):
     ruta = os.path.join(CAPITULOS_DIR, nombre)
-    if os.path.exists(ruta):
-        with open(ruta, "r", encoding="utf-8") as f:
-            contenido = f.read()
-
-        titulo_capitulo = next((c['nombre_mostrar'] for c in all_capitulos if c['nombre_archivo'] == nombre), "Título Desconocido")
-        capitulo_anterior, capitulo_siguiente = obtener_siguiente_anterior(nombre)
-
-        # Renderiza el nuevo HTML para formato de libro
-        return render_template(
-            "capitulo_literario.html",
-            titulo=titulo_capitulo,
-            contenido=contenido,
-            anterior=capitulo_anterior,
-            siguiente=capitulo_siguiente
-        )
-    else:
+    if not os.path.exists(ruta):
         abort(404)
+
+    with open(ruta, "r", encoding="utf-8") as f:
+        contenido = f.read()
+
+    titulo = next((c['nombre_mostrar'] for c in _todos_los_capitulos if c['nombre_archivo'] == nombre), "Capítulo")
+    anterior, siguiente = obtener_anterior_siguiente(nombre)
+
+    return render_template(
+        "capitulo_literario.html",
+        titulo=titulo,
+        contenido=contenido,
+        anterior=anterior,
+        siguiente=siguiente
+    )
+
 
 @app.route("/manga/<int:capitulo_id>")
 def manga(capitulo_id):
-    capitulos_paneles = {
-        1: 14,
-    }
-    num_paneles = capitulos_paneles.get(capitulo_id, 0)
+    num_paneles = capitulos_manga.get(capitulo_id, 0)
     if num_paneles == 0:
         return render_template("proximamente.html", capitulo_id=capitulo_id)
     paneles = [f"P{i}.png" for i in range(1, num_paneles + 1)]
     return render_template("manga.html", capitulo_id=capitulo_id, paneles=paneles)
 
+
+# ─────────────────────────────────────────────
 if __name__ == "__main__":
     app.run(debug=True)

@@ -1,73 +1,23 @@
 {% extends "base.html" %}
+{% block title %}Capítulo {{ capitulo_id }} - Manga - Renaissance Piece{% endblock %}
 
 {% block content %}
-<style>
-    /* Animación para las imágenes */
-    .fade-in {
-        opacity: 0;
-        transform: translateY(20px);
-        animation: fadeIn 0.8s ease-out forwards;
-    }
+<div class="manga-page-container">
+    <h1 class="fade-in">Capítulo {{ capitulo_id }}</h1>
 
-    @keyframes fadeIn {
-        to {
-            opacity: 1;
-            transform: translateY(0);
-        }
-    }
-
-    /* Tamaño fijo para las imágenes */
-    .panel-img {
-        max-width: 600px; /* Ajusta este valor según lo pequeño que lo quieras */
-        width: 100%;
-        height: auto;
-        margin-bottom: 20px;
-        border-radius: 5px;
-        box-shadow: 0px 4px 10px rgba(0,0,0,0.2);
-    }
-
-    /* Estilo para los botones */
-    .nav-btn {
-        display: inline-block;
-        padding: 10px 20px;
-        margin: 5px;
-        background: #ff6600;
-        color: white;
-        border-radius: 8px;
-        text-decoration: none;
-        font-weight: bold;
-        transition: background 0.3s, transform 0.2s;
-    }
-
-    .nav-btn:hover {
-        background: #cc5200;
-        transform: scale(1.05);
-    }
-</style>
-
-<div style="text-align:center; margin-top: 20px;">
-    <h1>Capítulo {{ capitulo_id }}</h1>
-
-    <!-- Mostrar todos los paneles con animación -->
     {% for panel in paneles %}
-        <img src="{{ url_for('static', filename='manga/capitulo' ~ capitulo_id ~ '/' ~ panel) }}" 
-             alt="Panel {{ loop.index }}" 
-             class="fade-in panel-img"
-             style="animation-delay: {{ '%.2f' % (loop.index0 * 0.2) }}s">
-        <br><br>
+        <img src="{{ url_for('static', filename='manga/capitulo' ~ capitulo_id ~ '/' ~ panel) }}"
+             alt="Panel {{ loop.index }}"
+             class="panel-img fade-in"
+             style="animation-delay: {{ '%.2f' % (loop.index0 * 0.15) }}s">
     {% endfor %}
 
-    <!-- Botones de navegación -->
-    <div style="margin-top: 30px;">
+    <div class="manga-nav fade-in">
         {% if capitulo_id > 1 %}
             <a href="{{ url_for('manga', capitulo_id=capitulo_id - 1) }}" class="nav-btn">⬅ Anterior</a>
         {% endif %}
+        <a href="{{ url_for('portada') }}" class="nav-btn">🏠 Inicio</a>
         <a href="{{ url_for('manga', capitulo_id=capitulo_id + 1) }}" class="nav-btn">Siguiente ➡</a>
-    </div>
-
-    <!-- Botón volver al inicio -->
-    <div style="margin-top: 15px;">
-        <a href="/" class="nav-btn">🏠 Volver al inicio</a>
     </div>
 </div>
 {% endblock %}
